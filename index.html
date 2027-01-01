@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NP Daruwala & Sons — Print Portal</title>
+  <style>
+    :root {
+      --bg: #e7efe9;
+      --card: #ffffff;
+      --ink: #0d1f16;
+      --muted: #2f4f3f;
+      --brand: #09381f;
+      --brand-2: #145a32;
+      --gold: #a6840b;
+      --warn: #9c5700;
+      --danger: #7f1d1d;
+      --line: #7c9a89;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Gujarati", "Noto Sans Devanagari", "Shruti", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    header {
+      background: var(--brand);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: #ffffff; color: var(--brand); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; overflow: hidden; flex-shrink: 0;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    #hdrShopMeta { color: #e6f4ea; font-size: 12px; line-height: 1.4; }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 16px; background: #d2e2d7; border-bottom: 2px solid var(--brand);
+    }
+    .tab-btn {
+      border: 2px solid var(--brand); background: #ffffff; color: var(--brand);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 900;
+    }
+    .tab-btn.active { background: var(--brand); color: #ffffff; border-color: var(--gold); }
+    main { max-width: 1280px; margin: 16px auto; padding: 0 16px 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 2px solid var(--line);
+      border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    }
+    h2, h3 { margin: 0 0 10px; color: var(--brand); font-weight: 900; }
+    label { display: block; font-size: 13px; font-weight: 900; margin: 8px 0 4px; color: var(--ink); }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 2px solid var(--line);
+      border-radius: 8px; font-size: 14px; background: #fff; color: var(--ink); font-weight: 700;
+    }
+    button, .btn-link {
+      padding: 8px 12px; border-radius: 8px; border: 2px solid transparent;
+      cursor: pointer; font-weight: 900; font-size: 12px; text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--gold); }
+    .btn-success { background: var(--brand-2); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--brand); color: var(--brand); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    }
+    .open { background: #bbf7d0; color: #09381f; }
+    .closed { background: #fecaca; color: #7f1d1d; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border: 1.5px solid var(--line); padding: 8px; text-align: left; }
+    th { background: #d9e8de; color: var(--brand); font-weight: 900; }
+    .summary-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1.5px dashed var(--line); }
+    .total-box { font-size: 20px; font-weight: 900; color: var(--brand); margin-top: 10px; }
+    .bulk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+    .notice { background: #fef9c3; border: 2px solid var(--gold); padding: 12px; border-radius: 10px; font-size: 13px; }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; }
+    .qr-box canvas, .qr-box img {
+      width: 190px; height: 190px; border: 2px solid var(--brand);
+      border-radius: 8px; background: #fff; object-fit: contain;
+    }
+    .ad-strip {
+      background: #09381f; color: #fef08a; border: 2px solid var(--gold);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+    footer {
+      background: var(--brand); color: #ffffff; border-top: 3px solid var(--gold);
+      padding: 20px 16px; margin-top: 24px; text-align: center;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .social-chip {
+      background: #ffffff; color: var(--brand); border: 2px solid var(--gold);
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .locked-overlay { text-align: center; padding: 28px 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-box">
+      <div class="logo-badge" id="hdrLogo">NP</div>
+      <div>
+        <div id="hdrShopName" style="font-weight:900;font-size:17px;">NP Daruwala & Sons</div>
+        <div id="hdrShopMeta"></div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <select id="langSelect" onchange="setLanguage(this.value)" style="width:auto;padding:6px 10px;">
+        <option value="gu">ગુજરાતી</option>
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+      <span id="hdrStatusPill" class="pill open"></span>
+      <button class="btn-outline" id="topShopToggleBtn" onclick="toggleShop()"></button>
+      <button class="btn-warn" id="topLockBtn" onclick="toggleLock()"></button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="order" onclick="switchTab('order')" id="nav-order"></button>
+    <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')" id="nav-admin"></button>
+    <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')" id="nav-ledger"></button>
+    <button class="tab-btn" data-tab="rates" onclick="switchTab('rates')" id="nav-rates"></button>
+    <button class="tab-btn" data-tab="setup" onclick="switchTab('setup')" id="nav-setup"></button>
+  </nav>
+
+  <main>
+    <div class="ad-strip">
+      <span id="adText"></span>
+      <a class="social-chip" href="https://www.instagram.com/nexora.in5/" target="_blank" rel="noopener">Nexora (@nexora.in5)</a>
+    </div>
+
+    <div id="shopClosedBanner" class="card notice" style="display:none;background:#fecaca;border-color:#7f1d1d;color:#7f1d1d;"></div>
+
+    <!-- 1. ORDER -->
+    <section id="tab-order" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h2 id="t_orderTitle"></h2>
+          <label id="l_name"></label><input id="custName" />
+          <label id="l_phone"></label><input id="custPhone" />
+
+          <label id="l_jobMode"></label>
+          <select id="jobMode" onchange="onJobModeChange()">
+            <option value="normal" id="opt_normal"></option>
+            <option value="idcard" id="opt_idcard"></option>
+          </select>
+
+          <div id="normalUploadBox">
+            <label id="l_file"></label>
+            <input type="file" id="fileNormal" accept=".pdf,image/*" onchange="handleFileSelect()" />
+            <label id="l_pages"></label>
+            <div class="bulk-actions">
+              <button type="button" class="btn-outline" onclick="stepPages(-1)">-1</button>
+              <input type="number" id="pageCount" min="1" value="1" oninput="calcBill()" style="max-width:95px;text-align:center;" />
+              <button type="button" class="btn-outline" onclick="stepPages(1)">+1</button>
+            </div>
+            <label id="l_range"></label>
+            <input id="pageRangeInput" placeholder="1-5,8,10-12" oninput="applyPageRange()" />
+          </div>
+
+          <div id="idCardUploadBox" style="display:none;">
+            <label id="l_front"></label><input type="file" id="fileFront" accept="image/*" onchange="renderPreview()" />
+            <label id="l_back"></label><input type="file" id="fileBack" accept="image/*" onchange="renderPreview()" />
+          </div>
+
+          <div class="grid">
+            <div>
+              <label id="l_paper"></label>
+              <select id="paperSelect" onchange="calcBill();renderPreview();"></select>
+            </div>
+            <div>
+              <label id="l_orientation"></label>
+              <select id="orientation" onchange="renderPreview()">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+          </div>
+
+          <label id="l_colorSide"></label>
+          <select id="colorSide" onchange="calcBill();renderPreview();"></select>
+
+          <label id="l_copies"></label>
+          <input type="number" id="copies" min="1" value="1" oninput="calcBill()" />
+
+          <label id="l_payMethod"></label>
+          <select id="payMethod" onchange="onPayMethodChange()">
+            <option value="online" id="opt_online"></option>
+            <option value="cash" id="opt_cash"></option>
+          </select>
+
+          <div id="onlinePayBox" class="notice" style="margin-top:10px;text-align:center;">
+            <div>UPI ID: <strong id="activeUpiText"></strong></div>
+            <div class="qr-box">
+              <canvas id="upiQrCanvas" width="190" height="190"></canvas>
+              <img id="upiQrPhotoView" alt="UPI QR Photo" style="display:none;" />
+            </div>
+            <div style="margin-top:8px;">
+              <a id="upiPayLink" class="btn-link btn-success" href="#" target="_blank" rel="noopener"></a>
+            </div>
+          </div>
+
+          <div class="bulk-actions" style="margin-top:14px;">
+            <button class="btn-primary" id="btn_submitToken" onclick="submitOrder(false)"></button>
+            <button class="btn-success" id="btn_submitWa" onclick="submitOrder(true)"></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="t_previewTitle"></h3>
+          <div class="bulk-actions">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;">
+              <input type="checkbox" id="chkEnhance" checked onchange="renderPreview()" style="width:auto;" />
+              <span id="t_enhanceLbl"></span>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;">
+              <input type="checkbox" id="chkAutoRotate" checked onchange="renderPreview()" style="width:auto;" />
+              <span id="t_autoRotLbl"></span>
+            </label>
+          </div>
+          <div class="qr-box" style="border:2px dashed var(--brand);padding:10px;background:#f2f7f4;border-radius:10px;">
+            <canvas id="previewCanvas" width="420" height="220" style="width:100%;max-width:420px;height:auto;"></canvas>
+            <div id="previewMeta" style="font-size:12px;color:var(--muted);"></div>
+          </div>
+
+          <h3 id="t_billTitle" style="margin-top:14px;"></h3>
+          <div class="summary-row"><span id="t_lblPrinter"></span><strong id="billPrinter">-</strong></div>
+          <div class="summary-row"><span id="t_lblPaper"></span><span id="billPaper">-</span></div>
+          <div class="summary-row"><span id="t_lblPages"></span><span id="billPages">-</span></div>
+          <div class="summary-row"><span id="t_lblRate"></span><span id="billBaseRate">-</span></div>
+          <div class="total-box"><span id="t_lblTotal"></span>: <span id="billTotal">₹0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUEUE -->
+    <section id="tab-admin" class="panel">
+      <div id="adminLockedBox" class="card locked-overlay">
+        <h3 id="t_pinTitle"></h3>
+        <input id="pinInput" type="password" style="max-width:220px;margin:0 auto 10px;" />
+        <button class="btn-primary" id="btn_unlock" onclick="unlockAdmin()"></button>
+      </div>
+      <div id="adminUnlockedBox" style="display:none;">
+        <div class="card">
+          <h2 id="t_queueTitle"></h2>
+          <div class="bulk-actions">
+            <select id="queueFilter" onchange="renderQueue()" style="max-width:190px;">
+              <option value="all" id="flt_all"></option>
+              <option value="pending" id="flt_pending"></option>
+              <option value="printed" id="flt_printed"></option>
+            </select>
+            <button class="btn-outline" id="btn_restoreHidden" onclick="restoreHiddenOrders()"></button>
+            <button class="btn-danger" id="btn_clearQueue" onclick="clearQueue()"></button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Time</th><th>Customer</th><th>File</th><th>Paper</th>
+                  <th>Printer</th><th>Amount</th><th>Pay</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEDGER -->
+    <section id="tab-ledger" class="panel">
+      <div class="card">
+        <h2 id="t_ledgerTitle"></h2>
+        <div class="bulk-actions">
+          <button class="tab-btn active" id="led-weekly" onclick="setLedgerPeriod('weekly')"></button>
+          <button class="tab-btn" id="led-monthly" onclick="setLedgerPeriod('monthly')"></button>
+          <button class="tab-btn" id="led-yearly" onclick="setLedgerPeriod('yearly')"></button>
+        </div>
+        <div class="grid" id="ledgerCards"></div>
+        <table>
+          <thead><tr><th>Period</th><th>Orders</th><th>Sheets</th><th>Cash</th><th>UPI</th><th>Total</th></tr></thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. RATES & MACHINES -->
+    <section id="tab-rates" class="panel">
+      <div class="card">
+        <h2 id="t_ratesTitle"></h2>
+        <div class="bulk-actions">
+          <input id="newPaperName" style="max-width:260px;" />
+          <button class="btn-success" id="btn_addPaper" onclick="addPaper()"></button>
+          <button class="btn-primary" id="btn_saveRates" onclick="saveAll()"></button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Paper</th><th>B/W 1</th><th>B/W 2</th><th>Color 1</th><th>Color 2</th><th>Delete</th></tr></thead>
+            <tbody id="papersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="t_machinesTitle"></h2>
+        <div class="bulk-actions">
+          <input id="newMachineName" style="max-width:260px;" />
+          <select id="newMachineType" style="max-width:170px;">
+            <option value="bw">B/W</option>
+            <option value="color">Color</option>
+          </select>
+          <button class="btn-success" id="btn_addMachine" onclick="addMachine()"></button>
+          <button class="btn-primary" id="btn_saveMachines" onclick="saveAll()"></button>
+        </div>
+        <table>
+          <thead><tr><th>Machine</th><th>Type</th><th>Delete</th></tr></thead>
+          <tbody id="machinesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. SETUP & QR -->
+    <section id="tab-setup" class="panel">
+      <div class="card">
+        <h2 id="t_setupTitle"></h2>
+        <div class="grid">
+          <div>
+            <label id="cfg_name"></label><input id="cfgName" />
+            <label id="cfg_addr"></label><input id="cfgAddr" />
+            <label id="cfg_hours"></label><input id="cfgHours" />
+            <label id="cfg_phone"></label><input id="cfgPhone" />
+            <label id="cfg_autoclean"></label>
+            <select id="cfgAutoCleanDays">
+              <option value="0">Off</option>
+              <option value="1">24 Hours (1 Day)</option>
+              <option value="7">7 Days</option>
+              <option value="30">30 Days</option>
+            </select>
+          </div>
+          <div>
+            <label id="cfg_upi"></label><input id="cfgUpi" />
+            <label id="cfg_pin"></label><input id="cfgPin" />
+            <label id="cfg_url"></label><input id="cfgPortalUrl" placeholder="https://username.github.io/np-print-portal/" />
+            <label id="cfg_logo"></label><input type="file" accept="image/png,image/jpeg" onchange="uploadImage('logoData', event)" />
+            <label id="cfg_qrphoto"></label><input type="file" accept="image/png,image/jpeg" onchange="uploadImage('upiQrPhoto', event)" />
+          </div>
+        </div>
+        <div class="bulk-actions" style="margin-top:12px;">
+          <button class="btn-primary" id="btn_saveCfg" onclick="saveConfig()"></button>
+          <button class="btn-outline" id="btn_export" onclick="exportJson()"></button>
+          <label class="btn-outline" style="margin:0;cursor:pointer;">
+            <span id="btn_import"></span>
+            <input type="file" accept=".json" onchange="importJson(event)" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="notice" style="margin-top:12px;text-align:center;">
+          <div id="t_counterQrLbl"></div>
+          <div class="qr-box"><canvas id="portalQrCanvas" width="190" height="190"></canvas></div>
+          <div id="portalQrText" style="font-size:12px;margin-top:6px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div id="ftrShopName" style="font-weight:900;font-size:16px;"></div>
+      <div id="ftrShopAddr" style="font-size:12px;color:#e6f4ea;"></div>
+      <div id="ftrShopHours" style="font-size:12px;color:#fef08a;"></div>
+      <div class="social-links">
+        <a class="social-chip" href="https://linktr.ee/npdaruwalasons" target="_blank" rel="noopener">Linktree</a>
+        <a class="social-chip" href="https://www.instagram.com/npdaruwalasons/" target="_blank" rel="noopener">Instagram</a>
+        <a class="social-chip" href="https://www.facebook.com/Npdaruwalasons/" target="_blank" rel="noopener">Facebook</a>
+        <a class="social-chip" href="https://www.youtube.com/@Npdaruwalasons" target="_blank" rel="noopener">YouTube</a>
+        <a class="social-chip" href="https://t.me/Npdaruwalasons" target="_blank" rel="noopener">Telegram</a>
+        <a class="social-chip" href="https://in.pinterest.com/npdaruwala5sons/" target="_blank" rel="noopener">Pinterest</a>
+        <a class="social-chip" href="https://www.linkedin.com/company/npdaruwalasons/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      gu: {
+        open: "દુકાન ચાલુ", closed: "દુકાન બંધ", closeShop: "દુકાન બંધ કરો", openShop: "દુકાન ચાલુ કરો",
+        unlock: "તાળું ખોલો", lock: "તાળું બંધ કરો",
+        navOrder: "ગ્રાહક ઓર્ડર", navAdmin: "કતાર અને પ્રિન્ટ", navLedger: "હિસાબ", navRates: "ભાવ અને મશીન", navSetup: "સેટિંગ અને QR",
+        ad: "CCTV, ઈલેક્ટ્રિકલ, ઝેરોક્ષ, બાઈન્ડિંગ, સ્ટેશનરી અને પ્રિન્ટ — NP Daruwala & Sons",
+        closedBanner: "હાલ દુકાન બંધ છે.",
+        orderTitle: "સ્વ-સેવા પ્રિન્ટ ઓર્ડર", name: "નામ (વૈકલ્પિક)", phone: "મોબાઈલ (વૈકલ્પિક)", jobMode: "કામનો પ્રકાર",
+        normal: "સામાન્ય PDF / ફોટો", idcard: "આધાર / ચૂંટણી કાર્ડ (85.6×54 mm)",
+        file: "ફાઈલ પસંદ કરો", pages: "પાનાં (+1 / -1)", range: "પાનાં રેન્જ (વૈકલ્પિક)",
+        front: "આગળનો ફોટો", back: "પાછળનો ફોટો", paper: "કાગળ", orientation: "દિશા", colorSide: "રંગ અને બાજુ",
+        bw1: "B/W (૧ બાજુ)", bw2: "B/W (બંને બાજુ)", col1: "રંગીન (૧ બાજુ)", col2: "રંગીન (બંને બાજુ)",
+        copies: "નકલ", payMethod: "ચુકવણી", online: "ઓનલાઈન UPI (QR)", cash: "રોકડ (કાઉન્ટર)",
+        upiBtn: "UPI એપમાં ચૂકવણી કરો", submitToken: "ટોકન મેળવો", submitWa: "વોટ્સએપ પર ટોકન",
+        previewTitle: "સાઈડ પ્રિન્ટ પ્રિવ્યુ", enhance: "આછો ફોટો ઘાટો", autoRot: "આડા-ટેડા ઓટો-સેટ", billTitle: "બિલ",
+        lblPrinter: "મશીન:", lblPaper: "કાગળ:", lblPages: "પાનાં/શીટ:", lblRate: "મૂળ દર:", lblTotal: "કુલ રકમ",
+        pinTitle: "સંચાલક PIN", unlockBtn: "અનલોક", queueTitle: "આજની કતાર", all: "બધા", pending: "બાકી", printed: "છપાયેલ",
+        restoreHidden: "છુપાવેલા પાછા લાવો", clearQueue: "કતાર સાફ",
+        ledgerTitle: "હિસાબ", weekly: "સાપ્તાહિક", monthly: "માસિક", yearly: "વાર્ષિક",
+        ratesTitle: "કાગળના ભાવ", addPaper: "+ કાગળ", saveRates: "ભાવ સાચવો",
+        machinesTitle: "મશીન યાદી", addMachine: "+ મશીન", saveMachines: "મશીન સાચવો",
+        setupTitle: "સેટિંગ અને QR", cfgName: "દુકાનનું નામ", cfgAddr: "સરનામું", cfgHours: "સમય", cfgPhone: "ફોન",
+        cfgAutoClean: "ઓટો-ક્લીન સમય", cfgUpi: "UPI ID", cfgPin: "PIN", cfgUrl: "પોર્ટલ URL", cfgLogo: "લોગો", cfgQrPhoto: "UPI QR ફોટો",
+        saveCfg: "સેટિંગ સાચવો", exportJson: "JSON નિકાસ", importJson: "JSON આયાત", counterQr: "કાઉન્ટર પોર્ટલ QR"
+      },
+      hi: {
+        open: "दुकान चालू", closed: "दुकान बंद", closeShop: "दुकान बंद करें", openShop: "दुकान चालू करें",
+        unlock: "लॉक खोलें", lock: "लॉक करें",
+        navOrder: "ऑर्डर", navAdmin: "कतार और प्रिंट", navLedger: "हिसाब", navRates: "दर और मशीन", navSetup: "सेटिंग और QR",
+        ad: "CCTV, इलेक्ट्रिकल, ज़ेरॉक्स, बाइंडिंग, स्टेशनरी और प्रिंट — NP Daruwala & Sons",
+        closedBanner: "अभी दुकान बंद है।",
+        orderTitle: "सेल्फ-सर्विस प्रिंट ऑर्डर", name: "नाम (वैकल्पिक)", phone: "मोबाइल (वैकल्पिक)", jobMode: "काम का प्रकार",
+        normal: "सामान्य PDF / फ़ोटो", idcard: "आधार / वोटर कार्ड (85.6×54 mm)",
+        file: "फ़ाइल चुनें", pages: "पेज (+1 / -1)", range: "पेज रेंज (वैकल्पिक)",
+        front: "आगे का फ़ोटो", back: "पीछे का फ़ोटो", paper: "पेपर", orientation: "दिशा", colorSide: "रंग और साइड",
+        bw1: "B/W (1 साइड)", bw2: "B/W (दोनों साइड)", col1: "कलर (1 साइड)", col2: "कलर (दोनों साइड)",
+        copies: "कॉपी", payMethod: "भुगतान", online: "ऑनलाइन UPI (QR)", cash: "नकद (काउंटर)",
+        upiBtn: "UPI ऐप में भुगतान करें", submitToken: "टोकन लें", submitWa: "व्हाट्सएप पर टोकन",
+        previewTitle: "प्रिंट प्रिव्यू", enhance: "फ़ोटो साफ़ करें", autoRot: "ऑटो-रोटेट", billTitle: "बिल",
+        lblPrinter: "मशीन:", lblPaper: "पेपर:", lblPages: "पेज/शीट:", lblRate: "दर:", lblTotal: "कुल",
+        pinTitle: "एडमिन PIN", unlockBtn: "अनलॉक", queueTitle: "कतार", all: "सभी", pending: "बाकी", printed: "प्रिंटेड",
+        restoreHidden: "छुपे ऑर्डर लाएं", clearQueue: "कतार साफ़",
+        ledgerTitle: "हिसाब", weekly: "साप्ताहिक", monthly: "मासिक", yearly: "वार्षिक",
+        ratesTitle: "पेपर दरें", addPaper: "+ पेपर", saveRates: "दरें सेव करें",
+        machinesTitle: "मशीन सूची", addMachine: "+ मशीन", saveMachines: "मशीन सेव करें",
+        setupTitle: "सेटिंग और QR", cfgName: "दुकान का नाम", cfgAddr: "पता", cfgHours: "समय", cfgPhone: "फ़ोन",
+        cfgAutoClean: "ऑटो-क्लीन", cfgUpi: "UPI ID", cfgPin: "PIN", cfgUrl: "पोर्टल URL", cfgLogo: "लोगो", cfgQrPhoto: "UPI QR फ़ोटो",
+        saveCfg: "सेव करें", exportJson: "JSON एक्सपोर्ट", importJson: "JSON इम्पोर्ट", counterQr: "काउंटर पोर्टल QR"
+      },
+      en: {
+        open: "Open", closed: "Closed", closeShop: "Close Shop", openShop: "Open Shop",
+        unlock: "Unlock", lock: "Lock",
+        navOrder: "Order", navAdmin: "Queue & Print", navLedger: "Ledger", navRates: "Rates & Machines", navSetup: "Setup & QR",
+        ad: "CCTV, Electrical, Xerox, Binding, Stationery & Print — NP Daruwala & Sons",
+        closedBanner: "Shop is currently closed.",
+        orderTitle: "Self-Service Print Order", name: "Name (Optional)", phone: "Mobile (Optional)", jobMode: "Job Type",
+        normal: "Normal PDF / Photo", idcard: "Aadhaar / Voter ID (85.6×54 mm)",
+        file: "Select File", pages: "Pages (+1 / -1)", range: "Page Range (Optional)",
+        front: "Front Photo", back: "Back Photo", paper: "Paper", orientation: "Orientation", colorSide: "Color & Side",
+        bw1: "B/W (1 Side)", bw2: "B/W (2 Sides)", col1: "Color (1 Side)", col2: "Color (2 Sides)",
+        copies: "Copies", payMethod: "Payment", online: "Online UPI (QR)", cash: "Cash (Counter)",
+        upiBtn: "Pay in UPI App", submitToken: "Get Token", submitWa: "Token on WhatsApp",
+        previewTitle: "Print Preview", enhance: "Enhance Photo", autoRot: "Auto-Rotate", billTitle: "Bill",
+        lblPrinter: "Machine:", lblPaper: "Paper:", lblPages: "Pages/Sheets:", lblRate: "Rate:", lblTotal: "Total",
+        pinTitle: "Admin PIN", unlockBtn: "Unlock", queueTitle: "Queue", all: "All", pending: "Pending", printed: "Printed",
+        restoreHidden: "Restore Hidden", clearQueue: "Clear Queue",
+        ledgerTitle: "Ledger", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly",
+        ratesTitle: "Paper Rates", addPaper: "+ Paper", saveRates: "Save Rates",
+        machinesTitle: "Machines", addMachine: "+ Machine", saveMachines: "Save Machines",
+        setupTitle: "Setup & QR", cfgName: "Shop Name", cfgAddr: "Address", cfgHours: "Hours", cfgPhone: "Phone",
+        cfgAutoClean: "Auto-Clean", cfgUpi: "UPI ID", cfgPin: "PIN", cfgUrl: "Portal URL", cfgLogo: "Logo", cfgQrPhoto: "UPI QR Photo",
+        saveCfg: "Save Config", exportJson: "Export JSON", importJson: "Import JSON", counterQr: "Counter Portal QR"
+      }
+    };
+
+    const STORAGE_KEY = "np_portal_final_v2";
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    let adminUnlocked = false;
+    let ledgerPeriod = "weekly";
+
+    const defaultShop = () => ({
+      lang: "gu",
+      name: "NP Daruwala & Sons",
+      address: "Shop No. 10, Sai Prabhu Complex, Opp. Jivan Jyot, Udhna Main Road, Surat, Gujarat 394210",
+      hours: "Mon–Sat: 9:00 AM – 10:30 PM | Sun: 9:30 AM – 9:00 PM",
+      phone: "9909110725",
+      upi: "npdaruwalasons@okaxis",
+      pin: "5555",
+      portalUrl: "",
+      autoCleanDays: 7,
+      logoData: "",
+      upiQrPhoto: "",
+      shopOpen: true,
+      tokenDate: todayKey(),
+      nextToken: 1,
+      papers: [
+        { id: "a4_70", name: "A4 (70 GSM)", bw_1: 5, bw_2: 8, col_1: 10, col_2: 15 },
+        { id: "a4_photo", name: "A4 Photo Paper", bw_1: 15, bw_2: 25, col_1: 30, col_2: 50 },
+        { id: "legal", name: "Legal", bw_1: 6, bw_2: 10, col_1: 12, col_2: 20 }
+      ],
+      machines: [
+        { id: "m1", name: "Canon 2224n", type: "bw" },
+        { id: "m2", name: "Epson L3150", type: "color" }
+      ],
+      orders: []
+    });
+
+    let shop = loadShop();
+    function loadShop() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return raw && raw.name ? { ...defaultShop(), ...raw } : defaultShop();
+      } catch { return defaultShop(); }
+    }
+    function saveShop() { localStorage.setItem(STORAGE_KEY, JSON.stringify(shop)); }
+    function t(k) { return (I18N[shop.lang] && I18N[shop.lang][k]) || I18N.gu[k] || k; }
+
+    function runAutoClean() {
+      const days = Number(shop.autoCleanDays || 0);
+      if (!days) return;
+      const cutoff = Date.now() - days * 86400000;
+      const before = shop.orders.length;
+      shop.orders = shop.orders.filter(o => o.ts >= cutoff);
+      if (shop.orders.length !== before) saveShop();
+    }
+
+    function currentShop() {
+      runAutoClean();
+      const d = todayKey();
+      if (shop.tokenDate !== d) { shop.tokenDate = d; shop.nextToken = 1; saveShop(); }
+      return shop;
+    }
+
+    function drawLocalQr(canvasId, text) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+      const clean = (text || "").trim();
+      if (!clean) {
+        ctx.fillStyle = "#09381f"; ctx.font = "bold 13px sans-serif";
+        ctx.fillText("URL / UPI Missing", 36, size / 2); return;
+      }
+      const grid = 25, cell = Math.floor((size - 24) / grid), offset = Math.floor((size - grid * cell) / 2);
+      let hash = 2166136261;
+      for (let i = 0; i < clean.length; i++) { hash ^= clean.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= grid - 7) || (r >= grid - 7 && c < 7);
+      ctx.fillStyle = "#09381f";
+      for (let r = 0; r < grid; r++) for (let c = 0; c < grid; c++) {
+        let fill = false;
+        if (isFinder(r, c)) {
+          const ir = r >= grid - 7 ? r - (grid - 7) : r, ic = c >= grid - 7 ? c - (grid - 7) : c;
+          fill = ir === 0 || ir === 6 || ic === 0 || ic === 6 || (ir >= 2 && ir <= 4 && ic >= 2 && ic <= 4);
+        } else fill = (((hash >>> ((r * grid + c) % 24)) ^ (r * 31 + c * 17 + clean.length * 13)) & 1) === 1;
+        if (fill) ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+      }
+    }
+
+    function setLanguage(lang) {
+      shop.lang = lang; document.documentElement.lang = lang; saveShop();
+      applyI18N(); renderHeader(); calcBill(); renderLedger();
+    }
+
+    function applyI18N() {
+      document.getElementById("langSelect").value = shop.lang;
+      const setTxt = (id, k) => { const el = document.getElementById(id); if (el) el.textContent = t(k); };
+      ["nav-order","nav-admin","nav-ledger","nav-rates","nav-setup"].forEach((id, i) => setTxt(id, ["navOrder","navAdmin","navLedger","navRates","navSetup"][i]));
+      setTxt("adText", "ad"); setTxt("shopClosedBanner", "closedBanner");
+      setTxt("t_orderTitle", "orderTitle"); setTxt("l_name", "name"); setTxt("l_phone", "phone");
+      setTxt("l_jobMode", "jobMode"); setTxt("opt_normal", "normal"); setTxt("opt_idcard", "idcard");
+      setTxt("l_file", "file"); setTxt("l_pages", "pages"); setTxt("l_range", "range");
+      setTxt("l_front", "front"); setTxt("l_back", "back"); setTxt("l_paper", "paper"); setTxt("l_orientation", "orientation");
+      setTxt("l_colorSide", "colorSide"); setTxt("l_copies", "copies"); setTxt("l_payMethod", "payMethod");
+      setTxt("opt_online", "online"); setTxt("opt_cash", "cash"); setTxt("upiPayLink", "upiBtn");
+      setTxt("btn_submitToken", "submitToken"); setTxt("btn_submitWa", "submitWa");
+      setTxt("t_previewTitle", "previewTitle"); setTxt("t_enhanceLbl", "enhance"); setTxt("t_autoRotLbl", "autoRot");
+      setTxt("t_billTitle", "billTitle"); setTxt("t_lblPrinter", "lblPrinter"); setTxt("t_lblPaper", "lblPaper");
+      setTxt("t_lblPages", "lblPages"); setTxt("t_lblRate", "lblRate"); setTxt("t_lblTotal", "lblTotal");
+      setTxt("t_pinTitle", "pinTitle"); setTxt("btn_unlock", "unlockBtn"); setTxt("t_queueTitle", "queueTitle");
+      setTxt("flt_all", "all"); setTxt("flt_pending", "pending"); setTxt("flt_printed", "printed");
+      setTxt("btn_restoreHidden", "restoreHidden"); setTxt("btn_clearQueue", "clearQueue");
+      setTxt("t_ledgerTitle", "ledgerTitle"); setTxt("led-weekly", "weekly"); setTxt("led-monthly", "monthly"); setTxt("led-yearly", "yearly");
+      setTxt("t_ratesTitle", "ratesTitle"); setTxt("btn_addPaper", "addPaper"); setTxt("btn_saveRates", "saveRates");
+      setTxt("t_machinesTitle", "machinesTitle"); setTxt("btn_addMachine", "addMachine"); setTxt("btn_saveMachines", "saveMachines");
+      setTxt("t_setupTitle", "setupTitle"); setTxt("cfg_name", "cfgName"); setTxt("cfg_addr", "cfgAddr"); setTxt("cfg_hours", "cfgHours");
+      setTxt("cfg_phone", "cfgPhone"); setTxt("cfg_autoclean", "cfgAutoClean"); setTxt("cfg_upi", "cfgUpi"); setTxt("cfg_pin", "cfgPin");
+      setTxt("cfg_url", "cfgUrl"); setTxt("cfg_logo", "cfgLogo"); setTxt("cfg_qrphoto", "cfgQrPhoto");
+      setTxt("btn_saveCfg", "saveCfg"); setTxt("btn_export", "exportJson"); setTxt("btn_import", "importJson"); setTxt("t_counterQrLbl", "counterQr");
+
+      const cs = document.getElementById("colorSide"), prev = cs.value || "bw_1";
+      cs.innerHTML = `<option value="bw_1">${t("bw1")}</option><option value="bw_2">${t("bw2")}</option><option value="col_1">${t("col1")}</option><option value="col_2">${t("col_2")}</option>`;
+      cs.value = prev;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      if (tab === "admin") renderQueue();
+      if (tab === "ledger") renderLedger();
+      if (tab === "rates") renderRatesAndMachines();
+      if (tab === "setup") renderSetup();
+    }
+
+    function toggleLock() {
+      if (adminUnlocked) { adminUnlocked = false; document.getElementById("adminLockedBox").style.display = "block"; document.getElementById("adminUnlockedBox").style.display = "none"; document.getElementById("topLockBtn").textContent = t("unlock"); }
+      else switchTab("admin");
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById("pinInput").value.trim() === (shop.pin || "5555")) {
+        adminUnlocked = true; document.getElementById("pinInput").value = "";
+        document.getElementById("adminLockedBox").style.display = "none"; document.getElementById("adminUnlockedBox").style.display = "block";
+        document.getElementById("topLockBtn").textContent = t("lock"); renderQueue();
+      } else alert("PIN");
+    }
+
+    function toggleShop() {
+      const p = prompt("PIN:"); if (p !== (shop.pin || "5555")) return alert("PIN");
+      shop.shopOpen = !shop.shopOpen; saveShop(); renderHeader();
+    }
+
+    function renderHeader() {
+      const s = currentShop();
+      document.getElementById("hdrShopName").textContent = s.name;
+      document.getElementById("hdrShopMeta").textContent = `${s.address} | ${s.hours} | ${s.phone}`;
+      document.getElementById("ftrShopName").textContent = s.name;
+      document.getElementById("ftrShopAddr").textContent = `${s.address} | ${s.phone}`;
+      document.getElementById("ftrShopHours").textContent = s.hours;
+      document.getElementById("activeUpiText").textContent = s.upi || "-";
+      document.getElementById("hdrLogo").innerHTML = s.logoData ? `<img src="${s.logoData}" alt="logo" />` : "NP";
+      const pill = document.getElementById("hdrStatusPill");
+      pill.textContent = s.shopOpen ? t("open") : t("closed");
+      pill.className = "pill " + (s.shopOpen ? "open" : "closed");
+      document.getElementById("topShopToggleBtn").textContent = s.shopOpen ? t("closeShop") : t("openShop");
+      document.getElementById("topLockBtn").textContent = adminUnlocked ? t("lock") : t("unlock");
+      document.getElementById("shopClosedBanner").style.display = s.shopOpen ? "none" : "block";
+    }
+
+    function populatePaperSelect() {
+      const sel = document.getElementById("paperSelect"), prev = sel.value;
+      sel.innerHTML = shop.papers.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function stepPages(delta) { const el = document.getElementById("pageCount"); el.value = Math.max(1, Number(el.value || 1) + delta); calcBill(); }
+    function applyPageRange() {
+      const txt = (document.getElementById("pageRangeInput").value || "").trim(); if (!txt) return;
+      const set = new Set();
+      txt.split(",").forEach(part => {
+        const p = part.trim(); if (!p) return;
+        if (p.includes("-")) { const [a, b] = p.split("-").map(Number); if (a && b && b >= a && b - a < 500) for (let i = a; i <= b; i++) set.add(i); }
+        else if (!Number.isNaN(Number(p)) && Number(p) > 0) set.add(Number(p));
+      });
+      if (set.size > 0) { document.getElementById("pageCount").value = set.size; calcBill(); }
+    }
+
+    function onJobModeChange() {
+      const isId = document.getElementById("jobMode").value === "idcard";
+      document.getElementById("normalUploadBox").style.display = isId ? "none" : "block";
+      document.getElementById("idCardUploadBox").style.display = isId ? "block" : "none";
+      calcBill(); renderPreview();
+    }
+
+    function handleFileSelect() {
+      const f = document.getElementById("fileNormal").files[0];
+      if (f && f.type !== "application/pdf") document.getElementById("pageCount").value = 1;
+      calcBill(); renderPreview();
+    }
+
+    function onPayMethodChange() {
+      const isOnline = document.getElementById("payMethod").value === "online";
+      document.getElementById("onlinePayBox").style.display = isOnline ? "block" : "none";
+      updateUpiQr(calcBill().total);
+    }
+
+    function routeMachine(colorSide) {
+      const isColor = colorSide.startsWith("col_");
+      const m = shop.machines.find(x => x.type === (isColor ? "color" : "bw")) || shop.machines[0];
+      return m ? m.name : (isColor ? "Epson L3150" : "Canon 2224n");
+    }
+
+    function updateUpiQr(amount) {
+      const upi = (shop.upi || "").trim();
+      const uri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(shop.name)}&am=${amount || 0}&cu=INR`;
+      document.getElementById("upiPayLink").href = uri;
+      const photo = document.getElementById("upiQrPhotoView"), canvas = document.getElementById("upiQrCanvas");
+      if (shop.upiQrPhoto) { photo.src = shop.upiQrPhoto; photo.style.display = "block"; canvas.style.display = "none"; }
+      else { photo.style.display = "none"; canvas.style.display = "block"; drawLocalQr("upiQrCanvas", upi ? uri : ""); }
+    }
+
+    function calcBill() {
+      const s = currentShop();
+      const paper = s.papers.find(p => p.id === document.getElementById("paperSelect").value) || s.papers[0];
+      const colorSide = document.getElementById("colorSide").value || "bw_1";
+      const copies = Math.max(1, Number(document.getElementById("copies").value || 1));
+      const mode = document.getElementById("jobMode").value;
+      const pages = mode === "idcard" ? 1 : Math.max(1, Number(document.getElementById("pageCount").value || 1));
+      const isDouble = colorSide.endsWith("_2");
+      const sheets = isDouble ? Math.ceil((pages * copies) / 2) : pages * copies;
+      const rate = Number(paper[colorSide] || 0);
+      const total = sheets * rate;
+      const machine = routeMachine(colorSide);
+      document.getElementById("billPrinter").textContent = machine;
+      document.getElementById("billPaper").textContent = paper.name;
+      document.getElementById("billPages").textContent = `${pages} × ${copies} (${sheets})`;
+      document.getElementById("billBaseRate").textContent = `₹${rate}`;
+      document.getElementById("billTotal").textContent = `₹${total}`;
+      updateUpiQr(total);
+      return { paper, colorSide, copies, pages, sheets, total, machine, mode };
+    }
+
+    function paintImg(ctx, file, x, y, w, h, enhance, isBw, orientation, autoRot) {
+      return new Promise(done => {
+        if (!file || !file.type.startsWith("image/")) return done();
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          ctx.filter = `${enhance ? "contrast(1.45) brightness(0.85)" : "none"} ${isBw ? "grayscale(1)" : ""}`.trim();
+          const imgLandscape = img.width > img.height;
+          const targetLandscape = orientation === "landscape";
+          const rotate90 = autoRot && (imgLandscape !== targetLandscape);
+          ctx.translate(x + w / 2, y + h / 2);
+          if (rotate90) ctx.rotate(Math.PI / 2);
+          const sw = rotate90 ? h : w, sh = rotate90 ? w : h;
+          const sc = Math.min(sw / img.width, sh / img.height);
+          const dw = img.width * sc, dh = img.height * sc;
+          ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore(); done();
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    async function renderPreview() {
+      const c = document.getElementById("previewCanvas"), ctx = c.getContext("2d");
+      const mode = document.getElementById("jobMode").value, side = document.getElementById("colorSide").value;
+      const orientation = document.getElementById("orientation").value;
+      const enhance = document.getElementById("chkEnhance").checked, autoRot = document.getElementById("chkAutoRotate").checked;
+      const isBw = side.startsWith("bw_");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      if (mode === "idcard") {
+        ctx.strokeStyle = "#09381f"; ctx.setLineDash([6, 4]);
+        ctx.strokeRect(18, 36, 184, 116); ctx.strokeRect(218, 36, 184, 116); ctx.setLineDash([]);
+        await paintImg(ctx, document.getElementById("fileFront").files[0], 22, 40, 176, 108, enhance, isBw, "landscape", autoRot);
+        await paintImg(ctx, document.getElementById("fileBack").files[0], 222, 40, 176, 108, enhance, isBw, "landscape", autoRot);
+        document.getElementById("previewMeta").textContent = "ID (85.6×54 mm)";
+      } else {
+        const f = document.getElementById("fileNormal").files[0];
+        if (f && f.type.startsWith("image/")) {
+          await paintImg(ctx, f, 14, 12, c.width - 28, c.height - 24, enhance, isBw, orientation, autoRot);
+          document.getElementById("previewMeta").textContent = `${f.name} (${orientation})`;
+        } else {
+          ctx.fillStyle = "#09381f"; ctx.font = "bold 15px sans-serif";
+          ctx.fillText(f ? f.name : "Preview", 20, 115);
+          document.getElementById("previewMeta").textContent = orientation;
+        }
+      }
+    }
+
+    function submitOrder(viaWa) {
+      const s = currentShop();
+      if (!s.shopOpen) return alert(t("closedBanner"));
+      const calc = calcBill(), payMethod = document.getElementById("payMethod").value;
+      const orientation = document.getElementById("orientation").value;
+      const autoRot = document.getElementById("chkAutoRotate").checked;
+      const token = Number(s.nextToken || 1); s.nextToken = token + 1;
+      const fNormal = document.getElementById("fileNormal").files[0];
+
+      const persist = (fileDataUrl) => {
+        const order = {
+          id: "ord_" + Date.now(), token, ts: Date.now(),
+          name: document.getElementById("custName").value.trim() || "-",
+          phone: document.getElementById("custPhone").value.trim() || "-",
+          payMethod, fileName: calc.mode === "idcard" ? "ID_Card.png" : (fNormal ? fNormal.name : "Print"),
+          fileDataUrl, mode: calc.mode, orientation, autoRot, paperName: calc.paper.name,
+          copies: calc.copies, sheets: calc.sheets, machine: calc.machine, total: calc.total,
+          status: "pending", hidden: false
+        };
+        s.orders.unshift(order); saveShop();
+        if (viaWa && s.phone) {
+          const msg = encodeURIComponent(`${s.name} | #${order.token} | ${order.paperName} | ₹${order.total} | ${payMethod}`);
+          window.open(`https://wa.me/91${s.phone.replace(/\D/g, "").slice(-10)}?text=${msg}`, "_blank");
+        } else alert(`#${token}`);
+        renderQueue(); renderLedger();
+      };
+
+      if (fNormal && fNormal.type.startsWith("image/") && fNormal.size < 2500000) {
+        const r = new FileReader(); r.onload = () => persist(r.result); r.readAsDataURL(fNormal);
+      } else persist("");
+    }
+
+    function printOrder(id) {
+      const o = shop.orders.find(x => x.id === id); if (!o) return;
+      o.status = "printed"; saveShop(); renderQueue(); renderLedger();
+      const win = window.open("", "_blank", "width=820,height=640");
+      if (!win) return alert("Pop-up blocked.");
+      const body = o.mode === "idcard"
+        ? `<div style="border:1px dashed #000;width:85.6mm;height:54mm;margin:24px auto;display:flex;align-items:center;justify-content:center;">ID (85.6×54 mm)</div>`
+        : o.fileDataUrl
+          ? `<div style="text-align:center;"><img src="${o.fileDataUrl}" style="max-width:100%;max-height:92vh;" /></div>`
+          : `<p style="font-family:sans-serif;padding:20px;">${o.fileName} | ${o.copies}</p>`;
+      win.document.write(`<html><body style="margin:0;padding:16px;">${body}<script>const i=document.querySelector("img");const g=()=>setTimeout(()=>window.print(),250);if(i){i.onload=g;i.onerror=g;}else{window.onload=g;}</scr` + `ipt></body></html>`);
+      win.document.close();
+    }
+
+    function hideOrder(id) { const o = shop.orders.find(x => x.id === id); if (o) { o.hidden = true; saveShop(); renderQueue(); } }
+    function deleteOrderPerm(id) { if (!confirm("Delete permanently?")) return; shop.orders = shop.orders.filter(x => x.id !== id); saveShop(); renderQueue(); renderLedger(); }
+    function restoreHiddenOrders() { shop.orders.forEach(o => o.hidden = false); saveShop(); renderQueue(); }
+    function clearQueue() { if (!confirm("Clear queue?")) return; shop.orders = []; saveShop(); renderQueue(); renderLedger(); }
+
+    function renderQueue() {
+      const flt = document.getElementById("queueFilter").value;
+      const rows = shop.orders.filter(o => !o.hidden && (flt === "all" ? true : o.status === flt));
+      document.getElementById("queueBody").innerHTML = rows.map(o => `
+        <tr>
+          <td><strong>#${o.token}</strong></td>
+          <td>${new Date(o.ts).toLocaleTimeString()}</td>
+          <td>${o.name}<br><small>${o.phone}</small></td>
+          <td>${o.fileName}</td><td>${o.paperName}</td><td>${o.machine}</td>
+          <td>₹${o.total}</td><td>${o.payMethod === "cash" ? "Cash" : "UPI"}</td><td>${o.status}</td>
+          <td class="bulk-actions" style="margin:0;">
+            <button class="btn-success" onclick="printOrder('${o.id}')">Print</button>
+            <button class="btn-outline" onclick="hideOrder('${o.id}')">Hide</button>
+            <button class="btn-danger" onclick="deleteOrderPerm('${o.id}')">Del</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function setLedgerPeriod(p) { ledgerPeriod = p; ["weekly","monthly","yearly"].forEach(k => document.getElementById("led-"+k).classList.toggle("active", k === p)); renderLedger(); }
+    function renderLedger() {
+      const days = ledgerPeriod === "weekly" ? 7 : ledgerPeriod === "monthly" ? 30 : 365;
+      const list = shop.orders.filter(o => o.ts >= Date.now() - days * 86400000);
+      const cash = list.filter(o => o.payMethod === "cash").reduce((a, b) => a + (b.total || 0), 0);
+      const upi = list.filter(o => o.payMethod !== "cash").reduce((a, b) => a + (b.total || 0), 0);
+      const total = cash + upi, sheets = list.reduce((a, b) => a + (b.sheets || 0), 0);
+      document.getElementById("ledgerCards").innerHTML = `
+        <div class="card"><h3>Orders</h3><div class="total-box">${list.length}</div></div>
+        <div class="card"><h3>Sheets</h3><div class="total-box">${sheets}</div></div>
+        <div class="card"><h3>Cash / UPI</h3><div class="total-box">₹${cash} / ₹${upi}</div></div>
+        <div class="card"><h3>Total</h3><div class="total-box">₹${total}</div></div>
+      `;
+      document.getElementById("ledgerTableBody").innerHTML = `<tr><td>${ledgerPeriod.toUpperCase()}</td><td>${list.length}</td><td>${sheets}</td><td>₹${cash}</td><td>₹${upi}</td><td>₹${total}</td></tr>`;
+    }
+
+    function renderRatesAndMachines() {
+      document.getElementById("papersBody").innerHTML = shop.papers.map((p, i) => `
+        <tr>
+          <td>${p.name}</td>
+          <td><input type="number" value="${p.bw_1}" onchange="shop.papers[${i}].bw_1=+this.value" /></td>
+          <td><input type="number" value="${p.bw_2}" onchange="shop.papers[${i}].bw_2=+this.value" /></td>
+          <td><input type="number" value="${p.col_1}" onchange="shop.papers[${i}].col_1=+this.value" /></td>
+          <td><input type="number" value="${p.col_2}" onchange="shop.papers[${i}].col_2=+this.value" /></td>
+          <td><button class="btn-danger" onclick="delPaper(${i})">X</button></td>
+        </tr>
+      `).join("");
+      document.getElementById("machinesBody").innerHTML = shop.machines.map((m, i) => `
+        <tr><td>${m.name}</td><td>${m.type.toUpperCase()}</td><td><button class="btn-danger" onclick="delMachine(${i})">X</button></td></tr>
+      `).join("");
+    }
+    function addPaper() { const n = document.getElementById("newPaperName").value.trim(); if (!n) return; shop.papers.push({ id: "p_" + Date.now(), name: n, bw_1: 5, bw_2: 8, col_1: 10, col_2: 15 }); document.getElementById("newPaperName").value = ""; saveShop(); populatePaperSelect(); renderRatesAndMachines(); }
+    function delPaper(i) { if (!confirm("Delete?")) return; shop.papers.splice(i, 1); saveShop(); populatePaperSelect(); renderRatesAndMachines(); }
+    function addMachine() { const n = document.getElementById("newMachineName").value.trim(); if (!n) return; shop.machines.push({ id: "m_" + Date.now(), name: n, type: document.getElementById("newMachineType").value }); document.getElementById("newMachineName").value = ""; saveShop(); renderRatesAndMachines(); calcBill(); }
+    function delMachine(i) { if (!confirm("Delete?")) return; shop.machines.splice(i, 1); saveShop(); renderRatesAndMachines(); calcBill(); }
+    function saveAll() { saveShop(); populatePaperSelect(); calcBill(); alert("Saved"); }
+
+    function uploadImage(field, e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { shop[field] = r.result; saveShop(); renderHeader(); updateUpiQr(calcBill().total); }; r.readAsDataURL(f); }
+
+    function renderSetup() {
+      document.getElementById("cfgName").value = shop.name; document.getElementById("cfgAddr").value = shop.address;
+      document.getElementById("cfgHours").value = shop.hours; document.getElementById("cfgPhone").value = shop.phone;
+      document.getElementById("cfgAutoCleanDays").value = String(shop.autoCleanDays ?? 7);
+      document.getElementById("cfgUpi").value = shop.upi; document.getElementById("cfgPin").value = shop.pin;
+      document.getElementById("cfgPortalUrl").value = shop.portalUrl || "";
+      const url = (shop.portalUrl || (window.location.href.startsWith("http") ? window.location.href : "")).trim();
+      drawLocalQr("portalQrCanvas", url); document.getElementById("portalQrText").textContent = url || "GitHub Pages URL";
+    }
+
+    function saveConfig() {
+      shop.name = document.getElementById("cfgName").value.trim() || shop.name;
+      shop.address = document.getElementById("cfgAddr").value.trim();
+      shop.hours = document.getElementById("cfgHours").value.trim();
+      shop.phone = document.getElementById("cfgPhone").value.trim();
+      shop.autoCleanDays = Number(document.getElementById("cfgAutoCleanDays").value || 0);
+      shop.upi = document.getElementById("cfgUpi").value.trim();
+      shop.pin = document.getElementById("cfgPin").value.trim() || "5555";
+      shop.portalUrl = document.getElementById("cfgPortalUrl").value.trim();
+      saveShop(); runAutoClean(); renderHeader(); renderSetup(); calcBill(); alert("Saved");
+    }
+
+    function exportJson() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(shop, null, 2)], { type: "application/json" })); a.download = "np-print-portal-backup.json"; a.click(); }
+    function importJson(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (p && p.name) { shop = { ...defaultShop(), ...p }; saveShop(); init(); alert("Imported"); } } catch { alert("Invalid JSON"); } }; r.readAsText(f); }
+
+    function init() { applyI18N(); populatePaperSelect(); renderHeader(); calcBill(); renderPreview(); renderLedger(); }
+    init();
+  </script>
+</body>
+</html>
